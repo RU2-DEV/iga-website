@@ -9,9 +9,9 @@ import LocationPrograms from "../../components/LocationPrograms.astro";
 import LocationMap from "../../components/LocationMap.astro";
 import { getLocation, locationJsonLd, stateLookup } from "../../data/locations";
 import { Image } from "astro:assets";
-import buildingPhoto from "../../assets/IGA_Bargersville.png";
-import renderClassroom from "../../assets/classroom-rendering-preschool-2.jpg";
-import renderIndoorPlay from "../../assets/classroom-rendering-indoor-play.jpg";
+import buildingPhoto from "../../assets/campus-building.jpg";
+import readingNook from "../../assets/classroom-reading-nook.jpg";
+import indoorPlay from "../../assets/indoor-play.jpg";
 
 const loc = getLocation("bargersville");
 // State-appropriate public lookup for licensing + inspection history.
@@ -72,39 +72,39 @@ const lookup = stateLookup[loc.state];
       <div class="section-header fade-in">
         <p class="eyebrow">A look inside</p>
         <h2>Our Bargersville campus.</h2>
-        <p>The building photo is real; the classroom images are design renderings of the actual rooms. Real interior photography goes in once construction wraps and licensing inspections complete.</p>
+        <p>Here is a look at our Bargersville campus, inside and out. The best way to see it is in person, so come by for a tour.</p>
       </div>
 
       <div class="location-photos fade-in">
-        <figure class="render-figure">
+        <figure class="photo-figure">
           <Image
             src={buildingPhoto}
-            alt="Exterior of the Imagination Grove Academy campus in Bargersville, Indiana"
+            alt="Front of the Imagination Grove Academy campus in Bargersville, Indiana, a single-story brick and siding building with a gabled entrance"
             widths={[480, 800, 1200]}
             sizes="(max-width: 880px) 100vw, 30vw"
             loading="lazy"
           />
           <figcaption>Our Bargersville campus</figcaption>
         </figure>
-        <figure class="render-figure">
+        <figure class="photo-figure">
           <Image
-            src={renderClassroom}
-            alt="Design rendering of a preschool classroom with group tables, learning shelves, and a reading couch"
+            src={readingNook}
+            alt="A classroom reading nook at IGA Bargersville with a tree-shaped bookshelf, a small table and chairs, and a book display"
             widths={[480, 800, 1200]}
             sizes="(max-width: 880px) 100vw, 30vw"
             loading="lazy"
           />
-          <figcaption>Preschool classroom (design rendering)</figcaption>
+          <figcaption>A classroom reading nook</figcaption>
         </figure>
-        <figure class="render-figure">
+        <figure class="photo-figure">
           <Image
-            src={renderIndoorPlay}
-            alt="Design rendering of the indoor play space with soft climbing equipment, balance logs, and basketball hoops"
+            src={indoorPlay}
+            alt="The indoor play room at IGA Bargersville with a soft climbing arch, basketball hoops, balance blocks, and a bench"
             widths={[480, 800, 1200]}
             sizes="(max-width: 880px) 100vw, 30vw"
             loading="lazy"
           />
-          <figcaption>Indoor play space (design rendering)</figcaption>
+          <figcaption>Indoor play space</figcaption>
         </figure>
       </div>
     </div>

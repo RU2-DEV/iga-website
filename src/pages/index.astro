@@ -1,8 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { Image } from "astro:assets";
-import bargersvilleBuilding from "../assets/IGA_Bargersville.png";
+import { Image, getImage } from "astro:assets";
+import heroDesktop from "../assets/campus-hero.jpg";
+import heroMobile from "../assets/campus-hero-mobile.jpg";
 import { site } from "../data/site";
+const heroMobileImg = await getImage({ src: heroMobile, widths: [480, 800, 1200], format: "webp" });
 ---
 
 <BaseLayout
@@ -28,15 +30,25 @@ import { site } from "../data/site";
             <li>Infant ratios under state minimum</li>
           </ul>
         </div>
-        <Image
-          src={bargersvilleBuilding}
-          alt="The Imagination Grove Academy campus in Bargersville, Indiana"
-          class="hero-photo fade-in"
-          widths={[480, 800, 1321]}
-          sizes="(max-width: 880px) 100vw, 40vw"
-          loading="eager"
-          fetchpriority="high"
-        />
+        <picture>
+          <source
+            media="(max-width: 768px)"
+            srcset={heroMobileImg.srcSet.attribute}
+            sizes="100vw"
+            width={heroMobileImg.attributes.width}
+            height={heroMobileImg.attributes.height}
+            type="image/webp"
+          />
+          <Image
+            src={heroDesktop}
+            alt="The front of the Imagination Grove Academy campus in Bargersville, Indiana, with its brick gabled entrance and blue shutters"
+            class="hero-photo fade-in"
+            widths={[480, 800, 1200, 1800]}
+            sizes="(max-width: 1024px) 40vw, 460px"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </picture>
       </div>
     </div>
   </section>
