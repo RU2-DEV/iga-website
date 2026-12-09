@@ -32,6 +32,8 @@ export const legal = {
 
   effectiveDate: "August 1, 2026" as string | null,
   lastUpdated: "August 24, 2026" as string | null,
+  /** Terms of Service only; the Privacy Policy keeps lastUpdated. */
+  termsLastUpdated: "December 9, 2026" as string | null,
 
   /** Retention period for tour requests that don't convert to
       enrollment. Set by RU2 legal review (2026-08-04). */
